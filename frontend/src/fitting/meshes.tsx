@@ -64,7 +64,7 @@ const FABRIC: Record<Category, { roughness: number; sheen: number; bump: number 
   HOODIE: { roughness: 0.95, sheen: 0.45, bump: 1.1 },
   SHIRT: { roughness: 0.76, sheen: 0.1, bump: 0.7 },
   PANTS: { roughness: 0.92, sheen: 0.08, bump: 0.9 },
-  OUTER: { roughness: 0.6, sheen: 0.1, bump: 0.9 },
+  OUTER: { roughness: 0.8, sheen: 0.1, bump: 0.9 },
 }
 
 export function GarmentMesh({ data, look, color, zoneColors }: { data: GarmentGeometry; look: GarmentLook; color: string; zoneColors?: ZoneColors | null }) {

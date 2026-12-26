@@ -13,7 +13,8 @@ export interface Shot {
   figures: { m: Measurements; top?: GarmentLook; bottom?: GarmentLook; x?: number; z?: number; yaw?: number; hideBody?: boolean; bodyColor?: string; zones?: ZoneColors }[]
   camera: { pos: [number, number, number]; look: [number, number, number]; fov: number }
   bg: string
-  floor?: string
+  /** 바닥 접지 그림자 */
+  floor?: boolean
   light?: number
   /** 창문 그림자 */
   gobo?: boolean
@@ -48,7 +49,7 @@ function Cam({ c }: { c: Shot['camera'] }) {
 }
 function Gobo() {
   // 창살 모양의 가림판이 배경과 인물에 그림자를 드리운다
-  const bars: [number, number, number, number][] = [[-1.5, 0, 1.1, 5], [1.45, 0, 1.0, 5], [0, 0, 0.09, 5], [0, 0.72, 4, 0.07], [0, -0.3, 4, 0.07], [0, 2.2, 5, 1.6], [0, -2.2, 5, 1.9]]
+  const bars: [number, number, number, number][] = [[0.75, 0, 0.07, 5], [0.75, 0.62, 3, 0.05]]
   return <group position={[-2.6, 3.1, 2.7]} ref={(g) => { g?.lookAt(0.2, 1.2, 0) }}>{bars.map(([x, y, w, h], i) => <mesh key={i} position={[x, y, 0]} castShadow><planeGeometry args={[w, h]} /><meshBasicMaterial side={THREE.DoubleSide} colorWrite={false} depthWrite={false} /></mesh>)}</group>
 }
 function App() {
@@ -63,17 +64,14 @@ function App() {
       <Cam c={shot.camera} />
       {shot.gobo ? (
         <>
-          <hemisphereLight args={['#ffffff', '#b9b4ab', 1.5]} />
-          <directionalLight position={[-3.9, 4.05, 4.05]} intensity={3.4} color="#fff3e2" castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0004} shadow-normalBias={0.008} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} shadow-camera-far={14} />
+          <hemisphereLight args={['#ffffff', '#cbc6bd', 2.3]} />
+          <directionalLight position={[-3.9, 4.05, 4.05]} intensity={2.3} color="#fff1df" castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0004} shadow-normalBias={0.008} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} shadow-camera-far={14} />
           <Gobo />
           <mesh position={[0, 0, -1.4]} receiveShadow><planeGeometry args={[16, 10]} /><meshStandardMaterial color={shot.bg} roughness={1} /></mesh>
         </>
       ) : <StudioLights intensity={shot.light ?? 1} shadowSize={4096} />}
       {shot.figures.map((f, i) => <Figure key={JSON.stringify(f) + i} {...f} />)}
-      {shot.floor && <>
-        <mesh rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[30, 30]} /><meshStandardMaterial color={shot.floor} roughness={1} /></mesh>
-        <ContactShadows opacity={0.4} blur={2.2} scale={4} far={1} />
-      </>}
+      {shot.floor && <ContactShadows opacity={0.45} blur={2.4} scale={4} far={0.9} resolution={1024} />}
     </Canvas>
   )
 }
