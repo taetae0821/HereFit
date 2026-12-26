@@ -49,7 +49,7 @@ function Cam({ c }: { c: Shot['camera'] }) {
 }
 function Gobo() {
   // 창살 모양의 가림판이 배경과 인물에 그림자를 드리운다
-  const bars: [number, number, number, number][] = [[0.75, 0, 0.07, 5], [0.75, 0.62, 3, 0.05]]
+  const bars: [number, number, number, number][] = [[0.75, 0, 0.07, 5]]
   return <group position={[-2.6, 3.1, 2.7]} ref={(g) => { g?.lookAt(0.2, 1.2, 0) }}>{bars.map(([x, y, w, h], i) => <mesh key={i} position={[x, y, 0]} castShadow><planeGeometry args={[w, h]} /><meshBasicMaterial side={THREE.DoubleSide} colorWrite={false} depthWrite={false} /></mesh>)}</group>
 }
 function App() {
