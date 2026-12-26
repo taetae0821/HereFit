@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/.gradle/
+backend/build/
+backend/bin/
+backend/.pgdata/
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log

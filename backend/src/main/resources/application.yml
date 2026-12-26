@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: fittingo
+  config:
+    # 저장소 루트의 .env 를 읽는다. 같은 이름의 환경변수가 있으면 그쪽이 우선한다.
+    import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:fittingo}?sslmode=${DB_SSLMODE:prefer}
+    username: ${DB_USER:fittingo}
+    password: ${DB_PASSWORD:}
+    hikari:
+      # Supabase는 public 스키마를 Data API로 외부에 열 수 있다. 신체 치수가 노출되지 않도록 전용 스키마를 쓴다.
+      schema: fittingo
+      # Supabase 무료 플랜의 연결 수 제한을 넘지 않게 작게 유지한다
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+    default-schema: fittingo
+server:
+  port: ${BACKEND_PORT:8080}
+  servlet:
+    session:
+      timeout: 14d
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+        max-age: 14d
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+# 신체 치수가 로그에 남지 않도록 SQL 바인딩 값과 요청 본문은 기록하지 않는다.
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: "off"

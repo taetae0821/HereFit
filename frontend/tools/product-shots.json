@@ -1,0 +1,456 @@
+[
+ {
+  "out": "basic-tee-1",
+  "category": "TSHIRT",
+  "color": "#f3f2ee",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 54,
+   "waistFlat": 53,
+   "length": 70,
+   "sleeve": 22
+  }
+ },
+ {
+  "out": "basic-tee-2",
+  "category": "TSHIRT",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 54,
+   "waistFlat": 53,
+   "length": 70,
+   "sleeve": 22
+  }
+ },
+ {
+  "out": "basic-tee-3",
+  "category": "TSHIRT",
+  "color": "#a9aaac",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 54,
+   "waistFlat": 53,
+   "length": 70,
+   "sleeve": 22
+  }
+ },
+ {
+  "out": "basic-tee-4",
+  "category": "TSHIRT",
+  "color": "#2c3650",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 54,
+   "waistFlat": 53,
+   "length": 70,
+   "sleeve": 22
+  }
+ },
+ {
+  "out": "heavy-over-tee-1",
+  "category": "TSHIRT",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 56,
+   "chestFlat": 61,
+   "waistFlat": 60,
+   "length": 73,
+   "sleeve": 24.5
+  }
+ },
+ {
+  "out": "heavy-over-tee-2",
+  "category": "TSHIRT",
+  "color": "#ddd5c4",
+  "spec": {
+   "shoulder": 56,
+   "chestFlat": 61,
+   "waistFlat": 60,
+   "length": 73,
+   "sleeve": 24.5
+  }
+ },
+ {
+  "out": "heavy-over-tee-3",
+  "category": "TSHIRT",
+  "color": "#6f745c",
+  "spec": {
+   "shoulder": 56,
+   "chestFlat": 61,
+   "waistFlat": 60,
+   "length": 73,
+   "sleeve": 24.5
+  }
+ },
+ {
+  "out": "slim-tee-1",
+  "category": "TSHIRT",
+  "color": "#f3f2ee",
+  "spec": {
+   "shoulder": 43.5,
+   "chestFlat": 48.5,
+   "waistFlat": 46.5,
+   "length": 66,
+   "sleeve": 19.5
+  }
+ },
+ {
+  "out": "slim-tee-2",
+  "category": "TSHIRT",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 43.5,
+   "chestFlat": 48.5,
+   "waistFlat": 46.5,
+   "length": 66,
+   "sleeve": 19.5
+  }
+ },
+ {
+  "out": "slim-tee-3",
+  "category": "TSHIRT",
+  "color": "#cfa9a2",
+  "spec": {
+   "shoulder": 43.5,
+   "chestFlat": 48.5,
+   "waistFlat": 46.5,
+   "length": 66,
+   "sleeve": 19.5
+  }
+ },
+ {
+  "out": "washed-tee-1",
+  "category": "TSHIRT",
+  "color": "#7f93a8",
+  "spec": {
+   "shoulder": 52,
+   "chestFlat": 57.5,
+   "length": 71,
+   "sleeve": 23.5
+  }
+ },
+ {
+  "out": "washed-tee-2",
+  "category": "TSHIRT",
+  "color": "#8f9c86",
+  "spec": {
+   "shoulder": 52,
+   "chestFlat": 57.5,
+   "length": 71,
+   "sleeve": 23.5
+  }
+ },
+ {
+  "out": "washed-tee-3",
+  "category": "TSHIRT",
+  "color": "#55565a",
+  "spec": {
+   "shoulder": 52,
+   "chestFlat": 57.5,
+   "length": 71,
+   "sleeve": 23.5
+  }
+ },
+ {
+  "out": "long-tee-1",
+  "category": "LONG_SLEEVE",
+  "color": "#eae4d6",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 55,
+   "waistFlat": 54,
+   "length": 70,
+   "sleeve": 59
+  }
+ },
+ {
+  "out": "long-tee-2",
+  "category": "LONG_SLEEVE",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 55,
+   "waistFlat": 54,
+   "length": 70,
+   "sleeve": 59
+  }
+ },
+ {
+  "out": "long-tee-3",
+  "category": "LONG_SLEEVE",
+  "color": "#2c3650",
+  "spec": {
+   "shoulder": 48,
+   "chestFlat": 55,
+   "waistFlat": 54,
+   "length": 70,
+   "sleeve": 59
+  }
+ },
+ {
+  "out": "drop-long-tee-1",
+  "category": "LONG_SLEEVE",
+  "color": "#a9aaac",
+  "spec": {
+   "shoulder": 55,
+   "chestFlat": 61,
+   "waistFlat": 60,
+   "length": 72,
+   "sleeve": 56
+  }
+ },
+ {
+  "out": "drop-long-tee-2",
+  "category": "LONG_SLEEVE",
+  "color": "#8a7362",
+  "spec": {
+   "shoulder": 55,
+   "chestFlat": 61,
+   "waistFlat": 60,
+   "length": 72,
+   "sleeve": 56
+  }
+ },
+ {
+  "out": "fleece-hoodie-1",
+  "category": "HOODIE",
+  "color": "#a9aaac",
+  "spec": {
+   "shoulder": 57,
+   "chestFlat": 62,
+   "waistFlat": 60,
+   "length": 69,
+   "sleeve": 56,
+   "hemFlat": 52
+  }
+ },
+ {
+  "out": "fleece-hoodie-2",
+  "category": "HOODIE",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 57,
+   "chestFlat": 62,
+   "waistFlat": 60,
+   "length": 69,
+   "sleeve": 56,
+   "hemFlat": 52
+  }
+ },
+ {
+  "out": "fleece-hoodie-3",
+  "category": "HOODIE",
+  "color": "#e8e0cf",
+  "spec": {
+   "shoulder": 57,
+   "chestFlat": 62,
+   "waistFlat": 60,
+   "length": 69,
+   "sleeve": 56,
+   "hemFlat": 52
+  }
+ },
+ {
+  "out": "light-hoodie-1",
+  "category": "HOODIE",
+  "color": "#2c3650",
+  "spec": {
+   "shoulder": 50,
+   "chestFlat": 57,
+   "waistFlat": 55.5,
+   "length": 67,
+   "sleeve": 59,
+   "hemFlat": 49
+  }
+ },
+ {
+  "out": "light-hoodie-2",
+  "category": "HOODIE",
+  "color": "#7c8b7a",
+  "spec": {
+   "shoulder": 50,
+   "chestFlat": 57,
+   "waistFlat": 55.5,
+   "length": 67,
+   "sleeve": 59,
+   "hemFlat": 49
+  }
+ },
+ {
+  "out": "oxford-shirt-1",
+  "category": "SHIRT",
+  "color": "#c7d6e8",
+  "spec": {
+   "shoulder": 47.5,
+   "chestFlat": 56,
+   "waistFlat": 54.5,
+   "length": 74,
+   "sleeve": 60
+  }
+ },
+ {
+  "out": "oxford-shirt-2",
+  "category": "SHIRT",
+  "color": "#f3f2ee",
+  "spec": {
+   "shoulder": 47.5,
+   "chestFlat": 56,
+   "waistFlat": 54.5,
+   "length": 74,
+   "sleeve": 60
+  }
+ },
+ {
+  "out": "wide-shirt-1",
+  "category": "SHIRT",
+  "color": "#cdc7ba",
+  "spec": {
+   "shoulder": 56,
+   "chestFlat": 64,
+   "waistFlat": 63,
+   "length": 76,
+   "sleeve": 56
+  }
+ },
+ {
+  "out": "wide-shirt-2",
+  "category": "SHIRT",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 56,
+   "chestFlat": 64,
+   "waistFlat": 63,
+   "length": 76,
+   "sleeve": 56
+  }
+ },
+ {
+  "out": "wide-denim-1",
+  "category": "PANTS",
+  "color": "#4a4d55",
+  "spec": {
+   "waistFlat": 41,
+   "hipFlat": 55,
+   "thighFlat": 33,
+   "rise": 30,
+   "inseam": 74,
+   "hemFlat": 25
+  }
+ },
+ {
+  "out": "wide-denim-2",
+  "category": "PANTS",
+  "color": "#5b7597",
+  "spec": {
+   "waistFlat": 41,
+   "hipFlat": 55,
+   "thighFlat": 33,
+   "rise": 30,
+   "inseam": 74,
+   "hemFlat": 25
+  }
+ },
+ {
+  "out": "tapered-chino-1",
+  "category": "PANTS",
+  "color": "#c2ae8e",
+  "spec": {
+   "waistFlat": 40.5,
+   "hipFlat": 52,
+   "thighFlat": 30,
+   "rise": 28,
+   "inseam": 72,
+   "hemFlat": 18.5
+  }
+ },
+ {
+  "out": "tapered-chino-2",
+  "category": "PANTS",
+  "color": "#46474b",
+  "spec": {
+   "waistFlat": 40.5,
+   "hipFlat": 52,
+   "thighFlat": 30,
+   "rise": 28,
+   "inseam": 72,
+   "hemFlat": 18.5
+  }
+ },
+ {
+  "out": "relaxed-sweat-1",
+  "category": "PANTS",
+  "color": "#a9aaac",
+  "spec": {
+   "waistFlat": 39,
+   "hipFlat": 56,
+   "rise": 31,
+   "inseam": 71,
+   "hemFlat": 20
+  }
+ },
+ {
+  "out": "relaxed-sweat-2",
+  "category": "PANTS",
+  "color": "#26272b",
+  "spec": {
+   "waistFlat": 39,
+   "hipFlat": 56,
+   "rise": 31,
+   "inseam": 71,
+   "hemFlat": 20
+  }
+ },
+ {
+  "out": "zip-blouson-1",
+  "category": "OUTER",
+  "color": "#4a5142",
+  "spec": {
+   "shoulder": 51,
+   "chestFlat": 61,
+   "waistFlat": 59,
+   "length": 67,
+   "sleeve": 60,
+   "hemFlat": 52
+  }
+ },
+ {
+  "out": "zip-blouson-2",
+  "category": "OUTER",
+  "color": "#26272b",
+  "spec": {
+   "shoulder": 51,
+   "chestFlat": 61,
+   "waistFlat": 59,
+   "length": 67,
+   "sleeve": 60,
+   "hemFlat": 52
+  }
+ },
+ {
+  "out": "track-jacket-1",
+  "category": "OUTER",
+  "color": "#2c3650",
+  "spec": {
+   "shoulder": 48.5,
+   "chestFlat": 57.5,
+   "waistFlat": 56,
+   "length": 67,
+   "sleeve": 61,
+   "hemFlat": 50
+  }
+ },
+ {
+  "out": "track-jacket-2",
+  "category": "OUTER",
+  "color": "#6a3239",
+  "spec": {
+   "shoulder": 48.5,
+   "chestFlat": 57.5,
+   "waistFlat": 56,
+   "length": 67,
+   "sleeve": 61,
+   "hemFlat": 50
+  }
+ }
+]
