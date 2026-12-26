@@ -89,11 +89,11 @@ class ApiIntegrationTest {
         call(post("/api/avatars"), kim, ok).andExpect(status().isConflict());
         call(put("/api/avatars/me"), kim, "{\"measurements\":" + BODY.replace("96,\"waist", "101.5,\"waist") + ",\"preferredFit\":\"SLIM\"}").andExpect(status().isOk());
         mvc.perform(get("/api/avatars/me").session(kim)).andExpect(jsonPath("$.measurements.chest").value(101.5)).andExpect(jsonPath("$.preferredFit").value("SLIM"));
-        mvc.perform(get("/api/avatars/me").session(lee)).andExpect(status().isNotFound());
+        mvc.perform(get("/api/avatars/me").session(lee)).andExpect(status().isNoContent());
         // 저장된 치수로 추천
         call(post("/api/fit/recommend"), kim, "{\"productId\":" + productId("베이직 반팔 티셔츠") + "}").andExpect(jsonPath("$.preferredFit").value("SLIM"));
         call(delete("/api/avatars/me"), kim, null).andExpect(status().isNoContent());
-        mvc.perform(get("/api/avatars/me").session(kim)).andExpect(status().isNotFound());
+        mvc.perform(get("/api/avatars/me").session(kim)).andExpect(status().isNoContent());
     }
 
     @Test

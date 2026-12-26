@@ -51,6 +51,20 @@ class SizeRecommendationServiceTest {
     }
 
     @Test
+    void 몸보다_작은_옷은_슬림핏이라고_하지_않는다() {
+        Recommendation r = service.recommend(Category.TSHIRT, tee(), body(182, 49, 112, 98, 95, 56, 77), PreferredFit.REGULAR);
+        assertThat(r.sizes().get(0).expectedFitLabel()).isEqualTo("슬림핏보다 작음");
+    }
+
+    @Test
+    void 선호_핏_경계에_있으면_확실성을_낮추고_알린다() {
+        Recommendation r = service.recommend(Category.TSHIRT, tee(), body(182, 49, 112, 98, 95, 56, 77), PreferredFit.REGULAR);
+        assertThat(r.recommendedSize()).isEqualTo(Size.XL);
+        assertThat(r.confidence()).isEqualTo(Confidence.MEDIUM);
+        assertThat(r.uncertainties()).anyMatch(s -> s.contains("슬림핏에 가깝게"));
+    }
+
+    @Test
     void 레귤러핏이면_M을_추천하고_이유를_준다() {
         Recommendation r = service.recommend(Category.TSHIRT, tee(), AVERAGE, PreferredFit.REGULAR);
         assertThat(r.recommendedSize()).isEqualTo(Size.M);

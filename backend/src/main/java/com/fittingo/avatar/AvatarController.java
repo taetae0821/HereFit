@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -31,9 +32,12 @@ public class AvatarController {
 
     public AvatarController(AvatarRepository avatars) { this.avatars = avatars; }
 
+    /** 아직 만들지 않은 상태는 오류가 아니므로 204로 답한다. */
     @GetMapping("/me")
     @Transactional(readOnly = true)
-    public AvatarDto get(@AuthenticationPrincipal AuthUser user) { return AvatarDto.of(find(user)); }
+    public ResponseEntity<AvatarDto> get(@AuthenticationPrincipal AuthUser user) {
+        return avatars.findByUserId(user.id()).map(a -> ResponseEntity.ok(AvatarDto.of(a))).orElseGet(() -> ResponseEntity.noContent().build());
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

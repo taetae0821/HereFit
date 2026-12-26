@@ -62,6 +62,11 @@ public class SizeRecommendationService {
             notes.add("판매 중인 사이즈 중에는 " + fit.label() + "에 맞는 " + key.label() + " 여유가 없습니다. 가장 가까운 사이즈도 "
                     + (tight ? "여유가 부족할" : "여유가 많을") + " 수 있습니다.");
         }
+        if (keyResult.status() == EaseStatus.ADEQUATE && best.expectedFit() != fit) {
+            if (confidence == Confidence.HIGH) confidence = Confidence.MEDIUM;
+            notes.add(key.label() + " 여유가 " + fit.label() + " 범위의 " + (best.expectedFit().ordinal() < fit.ordinal() ? "작은" : "큰") + " 쪽이라 "
+                    + best.expectedFitLabel() + "에 가깝게 보일 수 있습니다.");
+        }
         if (!category.isBottom()) notes.add("총장은 키를 기준으로 추정한 값과 비교합니다.");
 
         SizeResult b = best;
@@ -93,7 +98,7 @@ public class SizeRecommendationService {
         }
         boolean hasKey = garmentValue(category, keyPart(category), g) != null;
         PreferredFit expected = hasKey ? classify(category, g, body) : null;
-        return new SizeResult(size, hasKey ? Math.round(sum / weight * 1000) / 1000.0 : null, expected, expected == null ? null : expected.label(), parts, null);
+        return new SizeResult(size, hasKey ? Math.round(sum / weight * 1000) / 1000.0 : null, expected, expected == null ? null : expectedLabel(category, expected, g, body), parts, null);
     }
 
     public String compareSummary(SizeResult a, String nameA, SizeResult b, String nameB, PreferredFit fit) {
@@ -140,6 +145,13 @@ public class SizeRecommendationService {
         double ease = garmentValue(c, key, g) - bodyValue(c, key, b);
         return Arrays.stream(PreferredFit.values())
                 .min(Comparator.comparingDouble(f -> Math.abs(ease - standards.rules(c, f).get(key).ease().ideal()))).orElseThrow();
+    }
+
+    /** 슬림핏의 최소 여유에도 못 미치면 슬림핏이 아니라 작은 옷이다. */
+    private String expectedLabel(Category c, PreferredFit expected, GarmentMeasurement g, BodyMeasurements b) {
+        FitPart key = keyPart(c);
+        double ease = garmentValue(c, key, g) - bodyValue(c, key, b);
+        return ease < standards.rules(c, PreferredFit.SLIM).get(key).ease().min() ? "슬림핏보다 작음" : expected.label();
     }
 
     private static List<String> reasons(SizeResult best, PreferredFit fit) {
