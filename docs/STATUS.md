@@ -42,7 +42,8 @@
 - 자동 테스트: 백엔드 27개(실제 PostgreSQL 사용), 프론트엔드 19개
 - Chrome에서 데스크톱(1440px)과 모바일(390px) 크기로 가입부터 탈퇴까지의 흐름과 서버·모델 로딩 실패를 확인했습니다.
 - Supabase의 `anon` 역할과 자동 권한을 흉내 낸 PostgreSQL에서 테이블이 노출되지 않는 것을 확인했습니다.
-- **확인하지 못한 것:** 실제 Supabase 프로젝트에는 아직 연결해 보지 않았습니다. 개발 환경에 Docker가 없어 `docker-compose.yml`도 실행해 보지 못했습니다. Safari, Firefox, 실제 휴대폰에서는 확인하지 않았습니다.
+- 실제 Supabase 프로젝트(Session pooler)에 연결해 테이블 생성, 권한, 가입부터 탈퇴까지의 흐름을 확인했습니다.
+- **확인하지 못한 것:** 개발 환경에 Docker가 없어 `docker-compose.yml`은 실행해 보지 못했습니다. Safari, Firefox, 실제 휴대폰에서는 확인하지 않았습니다.
 
 ## 확장 방법
 
