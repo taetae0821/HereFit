@@ -18,31 +18,45 @@
 |---|---|---|
 | Node.js | 22 이상 | `node -v` |
 | Java(JDK) | 17 이상 | `java -version` |
-| Docker Desktop | 선택 사항 | `docker -v` |
+| Supabase 계정 | 무료 플랜 가능 | <https://supabase.com> |
 
 Gradle과 PostgreSQL은 따로 설치하지 않아도 됩니다.
 
 ### 2. 백엔드 실행
 
-**방법 A. Docker로 PostgreSQL을 띄우기 (기본)**
+**방법 A. Supabase에 연결하기 (기본)**
 
-```bash
-cp .env.example .env          # 처음 한 번. DB_PASSWORD 값을 바꿔 주세요
-docker compose up -d          # PostgreSQL 시작
-cd backend
-./gradlew bootRun             # Windows는 gradlew.bat bootRun
-```
+1. [Supabase 대시보드](https://supabase.com/dashboard)에서 **New project**를 만듭니다. 리전은 가까운 곳(예: Seoul)을 고르고, 이때 정한 **데이터베이스 비밀번호**를 보관해 둡니다.
+2. 프로젝트 화면 위쪽의 **Connect**를 누르고 **Session pooler**의 연결 문자열을 확인합니다.
+3. 저장소 루트에서 `cp .env.example .env`를 실행하고 `.env`에 옮겨 적습니다.
 
-**방법 B. Docker 없이 내장 PostgreSQL 쓰기 (개발용)**
+   | `.env` | 연결 문자열에서 가져올 값 |
+   |---|---|
+   | `DB_HOST` | `@` 뒤부터 `:5432` 앞까지. 예: `aws-0-ap-northeast-2.pooler.supabase.com` |
+   | `DB_USER` | `postgres.`로 시작하는 이름 전체 |
+   | `DB_PASSWORD` | 1번에서 정한 비밀번호 |
+
+4. 백엔드를 실행합니다.
+
+   ```bash
+   cd backend
+   ./gradlew bootRun             # Windows는 gradlew.bat bootRun
+   ```
+
+Supabase의 SQL Editor에서 따로 할 일은 없습니다. 처음 실행할 때 `fittingo` 스키마에 테이블과 데모 상품을 만듭니다. Table Editor에서 보려면 왼쪽 위의 스키마를 `public`에서 `fittingo`로 바꿉니다.
+
+> `.env`에는 비밀번호가 들어가므로 커밋하거나 공유하지 마세요. 이미 `.gitignore`에 등록되어 있습니다.
+
+**방법 B. 계정 없이 내장 PostgreSQL 쓰기 (개발용)**
 
 ```bash
 cd backend
 ./gradlew bootTestRun
 ```
 
-처음 실행하면 PostgreSQL 실행 파일을 내려받습니다. 데이터는 `backend/.pgdata`에 남고, 이 폴더를 지우면 초기화됩니다.
+`.env`의 DB 설정을 무시하고 이 컴퓨터에만 저장합니다. 데이터는 `backend/.pgdata`에 남고, 이 폴더를 지우면 초기화됩니다.
 
-두 방법 모두 테이블과 데모 상품을 자동으로 만듭니다. <http://localhost:8080/actuator/health>에 `"status":"UP"`이 보이면 성공입니다.
+두 방법 모두 <http://localhost:8080/actuator/health>에 `"status":"UP"`이 보이면 성공입니다.
 
 ### 3. 프론트엔드 실행
 
@@ -70,9 +84,18 @@ npm run dev
 |---|---|
 | 상품 대신 "서버" 오류가 보임 | 백엔드 터미널이 켜져 있는지 확인합니다. |
 | `Port 8080 was already in use` | `.env`에서 `BACKEND_PORT`와 `BACKEND_URL`의 포트를 함께 바꾸고 둘 다 다시 시작합니다. |
-| `docker compose`가 DB_PASSWORD를 요구함 | `.env`가 저장소 루트에 있는지 확인합니다. |
-| 5432 포트가 이미 사용 중 | `.env`의 `DB_PORT`를 5433 등으로 바꿉니다. |
+| `password authentication failed` | 비밀번호를 확인합니다. 잊었다면 Supabase의 Database Settings에서 재설정합니다. |
+| `UnknownHostException` 또는 연결 시간 초과 | Direct connection이 아닌 **Session pooler** 주소인지 확인합니다. 무료 플랜의 Direct connection은 IPv6 전용입니다. |
+| `prepared statement ... already exists` | 6543(Transaction pooler)이 아닌 5432 포트를 씁니다. |
 | 3D 화면이 나오지 않음 | 브라우저의 하드웨어 가속(WebGL)을 켭니다. 꺼져 있어도 착용 사진과 추천은 볼 수 있습니다. |
+
+## Supabase 사용 범위
+
+Supabase는 **PostgreSQL 데이터베이스로만** 사용합니다. 로그인, 권한 확인, 사이즈 추천은 Spring Boot가 처리하므로 Supabase의 anon key나 service_role key는 필요하지 않습니다.
+
+테이블은 `public`이 아닌 `fittingo` 스키마에 둡니다. Supabase는 `public`의 테이블을 Data API로 외부에 열 수 있기 때문입니다. **Data API의 Exposed schemas에 `fittingo`를 추가하지 마세요.** 이 프로젝트는 Data API를 쓰지 않으므로 설정에서 **Enable Data API**를 꺼 두면 더 안전합니다.
+
+`docker-compose.yml`은 Supabase 대신 로컬 Docker PostgreSQL을 쓰고 싶을 때를 위해 남겨 두었습니다. 이 경우 `.env`를 `DB_HOST=localhost`, `DB_NAME=fittingo`, `DB_USER=fittingo`, `DB_SSLMODE=prefer`로 바꿉니다.
 
 ## 테스트와 빌드
 
@@ -97,7 +120,7 @@ backend/
   resources/db/migration/   테이블(V1), 데모 상품(V2)
 ```
 
-기술: React 19, TypeScript, Vite, Three.js, React Three Fiber, Drei, React Router, Zustand, Tailwind CSS / Java 17, Spring Boot 4, JPA, PostgreSQL, Flyway, Gradle
+기술: React 19, TypeScript, Vite, Three.js, React Three Fiber, Drei, React Router, Zustand, Tailwind CSS / Java 17, Spring Boot 4, JPA, PostgreSQL(Supabase), Flyway, Gradle
 
 ## 동작 원리
 

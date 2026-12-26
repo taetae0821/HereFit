@@ -33,14 +33,16 @@
 
 - 로그인 시도 횟수 제한이 없습니다.
 - 세션을 서버 메모리에 보관하므로 백엔드를 다시 시작하면 로그인이 풀립니다. 여러 대로 운영하려면 Spring Session 등이 필요합니다.
+- `DB_SSLMODE=require`는 연결을 암호화하지만 서버 인증서는 검증하지 않습니다. 운영에서는 Supabase CA 인증서를 받아 `verify-full`로 바꾸는 것이 좋습니다.
 - HTTPS를 적용하고 `COOKIE_SECURE=true`로 설정해야 합니다.
 - 신체 치수 수집에 맞는 개인정보 처리방침과 법률 검토가 필요합니다.
 
 ## 검증 범위
 
-- 자동 테스트: 백엔드 26개(실제 PostgreSQL 사용), 프론트엔드 19개
+- 자동 테스트: 백엔드 27개(실제 PostgreSQL 사용), 프론트엔드 19개
 - Chrome에서 데스크톱(1440px)과 모바일(390px) 크기로 가입부터 탈퇴까지의 흐름과 서버·모델 로딩 실패를 확인했습니다.
-- **확인하지 못한 것:** 개발 환경에 Docker가 없어 `docker-compose.yml`은 실행해 보지 못했습니다. 같은 `.env` 방식의 `bootRun`은 내장 PostgreSQL에 연결해 확인했습니다. Safari, Firefox, 실제 휴대폰에서는 확인하지 않았습니다.
+- Supabase의 `anon` 역할과 자동 권한을 흉내 낸 PostgreSQL에서 테이블이 노출되지 않는 것을 확인했습니다.
+- **확인하지 못한 것:** 실제 Supabase 프로젝트에는 아직 연결해 보지 않았습니다. 개발 환경에 Docker가 없어 `docker-compose.yml`도 실행해 보지 못했습니다. Safari, Firefox, 실제 휴대폰에서는 확인하지 않았습니다.
 
 ## 확장 방법
 

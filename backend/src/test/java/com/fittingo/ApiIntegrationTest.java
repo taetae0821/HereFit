@@ -22,7 +22,16 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 @SpringBootTest
 @AutoConfigureMockMvc
 class ApiIntegrationTest {
-    static { LocalPostgres.configure(LocalPostgres.temporary()); }
+    static {
+        var pg = LocalPostgres.temporary();
+        // Supabase와 같은 조건: public에 새로 생기는 테이블은 Data API 역할(anon)에 자동으로 열린다
+        try (var c = pg.getPostgresDatabase().getConnection(); var s = c.createStatement()) {
+            s.execute("create role anon nologin");
+            s.execute("grant usage on schema public to anon");
+            s.execute("alter default privileges in schema public grant all on tables to anon");
+        } catch (java.sql.SQLException e) { throw new IllegalStateException(e); }
+        LocalPostgres.configure(pg);
+    }
 
     private static final String BODY = "{\"height\":175,\"shoulder\":45,\"chest\":96,\"waist\":82,\"hip\":96,\"arm\":58,\"inseam\":78}";
 
@@ -45,6 +54,14 @@ class ApiIntegrationTest {
     private long variant(String product, String size, boolean inStock) {
         return jdbc.queryForObject("select v.id from product_variants v join products p on p.id = v.product_id where p.name = ? and v.size = ? and "
                 + (inStock ? "v.stock > 2" : "v.stock = 0") + " order by v.id limit 1", Long.class, product, size);
+    }
+
+    @Test
+    void 테이블은_Supabase_Data_API에_노출되지_않는다() {
+        assertThat(jdbc.queryForObject("select count(*) from pg_tables where schemaname = 'public'", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("select count(*) from pg_tables where schemaname = 'fittingo'", Integer.class)).isGreaterThan(5);
+        assertThat(jdbc.queryForObject("select has_schema_privilege('anon', 'fittingo', 'usage')", Boolean.class)).isFalse();
+        assertThat(jdbc.queryForObject("select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'fittingo' and c.relkind = 'r' and has_table_privilege('anon', c.oid, 'select')", Integer.class)).isZero();
     }
 
     @Test
